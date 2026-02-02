@@ -63,10 +63,10 @@
 
 ```
 ╔═══════════════════════════════════════════════════════════════╗
-║  Spring (Q1): 🌱 ML Specialization & Skill Enhancement       ║
-║  Summer (Q2): 🌞 Cloud Architecture & System Design          ║
-║  Autumn (Q3): 🍂 Mentoring & Teaching Others                 ║
-║  Winter (Q4): ❄️  Community Building & Innovation            ║
+║  Spring (Q1): 🌱 ML Specialization & Skill Enhancement        ║
+║  Summer (Q2): 🌞 Cloud Architecture & System Design           ║
+║  Autumn (Q3): 🍂 Mentoring & Teaching Others                  ║
+║  Winter (Q4): ❄️ Community Building & Innovation              ║
 ╚═══════════════════════════════════════════════════════════════╝
 ```
 
