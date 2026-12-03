@@ -43,6 +43,39 @@
 </picture>
 
 <!--PAPERS:start-->
+<a href="https://doi.org/10.1007/s10489-026-07359-y"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/paper-1-dark.svg"><img alt="Multi-view gradient residual reductive (MvGR2) model for univariate time series predictions" src="assets/paper-1-light.svg" width="100%"></picture></a>
+<p align="right"><sub><a href="https://doi.org/10.1007/s10489-026-07359-y">DOI</a></sub></p>
+<a href="https://doi.org/10.1016/j.jclepro.2024.141259"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/paper-2-dark.svg"><img alt="Multi-view Stacked CNN-BiLSTM (MvS CNN-BiLSTM) for urban PM2.5 concentration prediction of India’s polluted cities" src="assets/paper-2-light.svg" width="100%"></picture></a>
+<p align="right"><sub><a href="https://doi.org/10.1016/j.jclepro.2024.141259">DOI</a> · <a href="https://github.com/subh700/Pollution-Data-17-indian-cites">Dataset</a></sub></p>
+<details>
+<summary><b>Cite</b>: BibTeX for all papers</summary>
+
+```bibtex
+@article{kumar2026multiview,
+  title     = {{Multi-view gradient residual reductive (MvGR2) model for univariate time series predictions}},
+  author    = {Kumar, Vipin and Singh, Ritika and Kumar, Subham},
+  journal   = {Applied Intelligence},
+  volume    = {56},
+  number    = {11},
+  pages     = {366},
+  year      = {2026},
+  publisher = {Springer},
+  doi       = {10.1007/s10489-026-07359-y}
+}
+
+@article{kumar2024multiview,
+  title     = {{Multi-view Stacked CNN-BiLSTM (MvS CNN-BiLSTM) for urban PM2.5 concentration prediction of India’s polluted cities}},
+  author    = {Kumar, Subham and Kumar, Vipin},
+  journal   = {Journal of Cleaner Production},
+  volume    = {444},
+  pages     = {141259},
+  year      = {2024},
+  publisher = {Elsevier},
+  doi       = {10.1016/j.jclepro.2024.141259}
+}
+```
+
+</details>
 <!--PAPERS:end-->
 
 <p align="center">
