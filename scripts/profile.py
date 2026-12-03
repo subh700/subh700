@@ -252,7 +252,7 @@ def frame(w: int, h: int, t: dict, body: str, title: str = "", sub: str = "",
 # --------------------------------------------------------------------------
 # cards
 # --------------------------------------------------------------------------
-def card_header(t: dict) -> str:
+def card_header(t: dict, summary: list[tuple[str, str]]) -> str:
     w, h = 1200, 300
     rng = random.Random(700)  # deterministic candles
     # background grid
@@ -308,6 +308,8 @@ def card_header(t: dict) -> str:
     <animate attributeName="opacity" values="0;1;1;1;1;0" keyTimes="0;{a:.4f};{b:.4f};{c:.4f};{d:.4f};{min(d + 0.001, 1):.4f}" dur="{cycle}s" repeatCount="indefinite"/>
   </rect>''')
 
+    strip = "  ·  ".join(
+        f'<tspan fill="{t["accent"]}" font-weight="700">{x(v)}</tspan> {x(k)}' for v, k in summary)
     body = f'''
 <style>
   .cd {{ opacity: .38; animation: rise .5s ease-out both, breathe 6s ease-in-out 2.5s infinite; }}
@@ -339,6 +341,7 @@ def card_header(t: dict) -> str:
 <text x="60" y="158" font-family="{SANS}" font-size="62" font-weight="800" letter-spacing="-1.5" fill="url(#hd-ink)">{x(CONFIG["name"])}</text>
 {"".join(role_svg)}
 <text x="60" y="258" font-family="{SANS}" font-size="16.5" fill="{t["muted"]}">{x(CONFIG["tagline"])}</text>
+<g transform="translate({w - 34} 222)"><text text-anchor="end" font-family="{MONO}" font-size="13.5" fill="{t["muted"]}">{strip}</text></g>
 <g transform="translate(1012 34)">
   <rect width="160" height="30" rx="15" fill="{t["panel"]}" stroke="{t["border"]}"/>
   <circle class="dot" cx="20" cy="15" r="5" fill="{t["accent"]}"/>
@@ -532,6 +535,342 @@ def card_project(t: dict, feat: dict, repo: dict | None, now: datetime, uid: str
 
 
 # --------------------------------------------------------------------------
+# research: ORCID discovery + Crossref metadata + citations
+# --------------------------------------------------------------------------
+RESEARCH = json.loads((ROOT / "research.json").read_text(encoding="utf-8"))
+RESEARCH_CACHE = ROOT / "data" / "research.json"
+UA = {"User-Agent": "subh700-profile-cards (+https://github.com/subh700/subh700)"}
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+
+def get_json(url: str, headers: dict | None = None) -> dict:
+    req = urllib.request.Request(url, headers={**UA, **(headers or {})})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return json.load(resp)
+
+
+def clean_title(s: str) -> str:
+    s = re.sub(r"<[^>]+>", "", s or "")  # Crossref titles can carry MathML
+    return re.sub(r"\s+", " ", s).strip().rstrip(".")
+
+
+def fetch_research(cache: dict) -> dict:
+    """Merge ORCID works with research.json, enrich from Crossref/OpenAlex.
+
+    Every network step falls back to the cached copy, so a flaky API
+    never blanks the research section.
+    """
+    cached = {p["doi"].lower(): p for p in cache.get("papers", []) if p.get("doi")}
+    exclude = {d.lower() for d in RESEARCH.get("exclude", [])}
+    papers: dict[str, dict] = {}
+
+    try:
+        works = get_json(f"https://pub.orcid.org/v3.0/{RESEARCH['orcid']}/works",
+                         {"Accept": "application/json"})
+        for g in works.get("group", []):
+            s = g["work-summary"][0]
+            ids = s.get("external-ids", {}) or {}
+            doi = next((e["external-id-value"] for e in ids.get("external-id", [])
+                        if e["external-id-type"] == "doi"), None)
+            if not doi:
+                continue
+            papers[doi.lower()] = {
+                "doi": doi,
+                "title": clean_title((s.get("title") or {}).get("title", {}).get("value", "")),
+                "venue": (s.get("journal-title") or {}).get("value", ""),
+                "year": int(((s.get("publication-date") or {}).get("year") or {}).get("value") or 0),
+                "type": s.get("type", "journal-article"),
+            }
+    except Exception as e:  # noqa: BLE001
+        print(f"warn: ORCID unavailable ({e}); using cache", file=sys.stderr)
+        papers.update({k: dict(v) for k, v in cached.items()})
+
+    for extra in RESEARCH.get("papers", []):
+        key = (extra.get("doi") or extra.get("title", "")).lower()
+        papers.setdefault(key, {}).update({k: v for k, v in extra.items()})
+
+    out = []
+    for key, p in papers.items():
+        if key in exclude:
+            continue
+        old = cached.get(key, {})
+        merged = {**old, **{k: v for k, v in p.items() if v}}
+        if p.get("doi"):
+            try:
+                m = get_json(f"https://api.crossref.org/works/{p['doi']}")["message"]
+                issued = (m.get("issued", {}).get("date-parts") or [[0]])[0]
+                merged.update({
+                    "title": clean_title((m.get("title") or [merged.get("title", "")])[0]),
+                    "authors": [[a.get("given", ""), a.get("family", "")] for a in m.get("author", [])],
+                    "venue": (m.get("container-title") or [merged.get("venue", "")])[0],
+                    "publisher": (m.get("publisher") or "").split(" ")[0],
+                    "volume": m.get("volume", ""),
+                    "number": m.get("article-number") or m.get("page", ""),
+                    "year": issued[0] or merged.get("year"),
+                    "month": issued[1] if len(issued) > 1 else None,
+                })
+            except Exception as e:  # noqa: BLE001
+                print(f"warn: Crossref {p['doi']}: {e}", file=sys.stderr)
+            try:
+                w = get_json(f"https://api.openalex.org/works/doi:{p['doi']}")
+                merged["citations"] = w.get("cited_by_count", 0)
+                merged["cites_by_year"] = {str(c["year"]): c["cited_by_count"]
+                                           for c in w.get("counts_by_year", [])}
+            except Exception as e:  # noqa: BLE001
+                print(f"warn: OpenAlex {p['doi']}: {e}", file=sys.stderr)
+        for k, v in p.items():  # research.json fields always win
+            if k in ("short", "issue", "tags", "links"):
+                merged[k] = v
+        out.append(merged)
+    out.sort(key=lambda p: (p.get("year") or 0, p.get("month") or 0), reverse=True)
+    return {"updated": datetime.now(IST).date().isoformat(), "papers": out}
+
+
+def research_numbers(res: dict) -> dict:
+    """Headline metrics: Google Scholar snapshot first, OpenAlex for the rest."""
+    snap = RESEARCH.get("scholar_snapshot") or {}
+    snap_papers = {k.lower(): v for k, v in snap.get("papers", {}).items()}
+    counts, live = [], False
+    for p in res["papers"]:
+        key = (p.get("doi") or "").lower()
+        if key in snap_papers:
+            p["cites_shown"] = snap_papers[key]
+            p["cites_src"] = "scholar"
+        else:
+            p["cites_shown"] = p.get("citations", 0)
+            p["cites_src"] = "openalex"
+            live = True
+        counts.append(p["cites_shown"])
+    counts.sort(reverse=True)
+    h = sum(1 for i, c in enumerate(counts, 1) if c >= i)
+    per_year = {int(k): v for k, v in (snap.get("per_year") or {}).items()}
+    for p in res["papers"]:
+        if p["cites_src"] == "openalex":
+            for y, c in (p.get("cites_by_year") or {}).items():
+                per_year[int(y)] = per_year.get(int(y), 0) + c
+    if snap and not live:
+        source = f"Google Scholar · as of {datetime.fromisoformat(snap['date']).strftime('%d %b %Y')}"
+    elif snap:
+        source = "Google Scholar + OpenAlex"
+    else:
+        source = "OpenAlex · live"
+    return {
+        "papers": len(res["papers"]),
+        "citations": sum(counts),
+        "h_index": h,
+        "i10_index": sum(1 for c in counts if c >= 10),
+        "first_author": sum(1 for p in res["papers"] if is_me(p.get("authors", [[]])[0])),
+        "per_year": dict(sorted(per_year.items())),
+        "source": source,
+    }
+
+
+def is_me(author) -> bool:
+    if not author:
+        return False
+    name = " ".join(a for a in author if a).lower()
+    return any(m.lower() == name for m in RESEARCH.get("me", []))
+
+
+def card_research(t: dict, nums: dict) -> str:
+    w, h = 1200, 262
+    metrics = [("Papers", nums["papers"]), ("Citations", nums["citations"]),
+               ("h-index", nums["h_index"]), ("i10-index", nums["i10_index"])]
+    cells = "".join(
+        f'<g transform="translate({28 + i * 132} 64)">'
+        f'<text y="34" font-family="{SANS}" font-size="38" font-weight="800" fill="{t["accent"] if i == 1 else t["text"]}">{fmt(v)}</text>'
+        f'<text y="56" font-family="{SANS}" font-size="12.5" fill="{t["muted"]}">{x(k)}</text></g>'
+        for i, (k, v) in enumerate(metrics))
+    # interest chips (wrap onto two rows)
+    chips, cx, cy = [], 28.0, 160.0
+    for tag in RESEARCH.get("interests", []):
+        cw = len(tag) * 7.1 + 24
+        if cx + cw > 560:
+            cx, cy = 28.0, cy + 34
+        chips.append(f'<g transform="translate({cx:.0f} {cy:.0f})"><rect width="{cw:.0f}" height="26" rx="13" fill="{t["panel"]}" stroke="{t["border"]}"/>'
+                     f'<text x="{cw / 2:.0f}" y="17.5" text-anchor="middle" font-family="{SANS}" font-size="12.5" fill="{t["text"]}">{x(tag)}</text></g>')
+        cx += cw + 8
+    # citations per year
+    py = nums["per_year"]
+    years = list(range(min(py), max(py) + 1)) if py else []
+    top = max(py.values()) if py else 1
+    bx0, bx1, base, hmax = 640, w - 40, 214, 118
+    slot = (bx1 - bx0) / max(len(years), 1)
+    bw = min(56, slot * 0.56)
+    bars = []
+    for i, y in enumerate(years):
+        v = py.get(y, 0)
+        bh = max(v / top * hmax, 2 if v else 0)
+        bx = bx0 + i * slot + (slot - bw) / 2
+        bars.append(
+            f'<rect class="bar" style="animation-delay:{i * 0.12:.2f}s" x="{bx:.1f}" y="{base - bh:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="6" fill="url(#rs-bar)"/>'
+            f'<text x="{bx + bw / 2:.1f}" y="{base - bh - 8:.1f}" text-anchor="middle" font-family="{MONO}" font-size="13" font-weight="700" fill="{t["text"]}">{v}</text>'
+            f'<text x="{bx + bw / 2:.1f}" y="{base + 20}" text-anchor="middle" font-family="{MONO}" font-size="12" fill="{t["muted"]}">{y}</text>')
+    body = f'''
+<style>
+  .bar {{ transform-box: fill-box; transform-origin: bottom; animation: grow .7s cubic-bezier(.2,.8,.2,1) both; }}
+  @keyframes grow {{ from {{ transform: scaleY(0); }} to {{ transform: scaleY(1); }} }}
+  @media (prefers-reduced-motion: reduce) {{ .bar {{ animation: none; }} }}
+</style>
+<defs><linearGradient id="rs-bar" x1="0" y1="1" x2="0" y2="0">
+  <stop offset="0" stop-color="{t["accent"]}"/><stop offset="1" stop-color="{t["accent3"]}"/>
+</linearGradient></defs>
+{cells}
+<text x="28" y="148" font-family="{SANS}" font-size="12" fill="{t["muted"]}">{x(RESEARCH.get("title", "Research"))} · interests</text>
+{"".join(chips)}
+<line x1="600" y1="62" x2="600" y2="{h - 26}" stroke="{t["border"]}"/>
+<text x="640" y="76" font-family="{SANS}" font-size="12" fill="{t["muted"]}">Citations per year</text>
+<line x1="{bx0}" y1="{base}" x2="{bx1}" y2="{base}" stroke="{t["border"]}"/>
+{"".join(bars)}'''
+    return frame(w, h, t, body, "Research impact", nums["source"], uid="rs")
+
+
+def author_tspans(t: dict, authors: list, limit: int = 8) -> str:
+    parts = []
+    shown = authors[:limit]
+    for i, a in enumerate(shown):
+        name = " ".join(s for s in a if s)
+        sep = ", " if i < len(shown) - 1 else ""
+        if is_me(a):
+            parts.append(f'<tspan font-weight="700" fill="{t["accent"]}">{x(name)}</tspan>{x(sep)}')
+        else:
+            parts.append(f"{x(name)}{x(sep)}")
+    if len(authors) > limit:
+        parts.append(" et al.")
+    return "".join(parts)
+
+
+def card_paper(t: dict, p: dict, uid: str) -> str:
+    w, h = 1200, 212
+    lines = wrap(p.get("title", ""), 19.5, 880, 2)
+    authors = p.get("authors", [])
+    venue_bits = [p.get("venue", "")]
+    vol = p.get("volume", "")
+    if vol:
+        venue_bits.append(f"vol. {vol}" + (f" ({p['issue']})" if p.get("issue") else ""))
+    if p.get("number"):
+        venue_bits.append(str(p["number"]))
+    when = (f"{MONTHS[p['month'] - 1]} " if p.get("month") else "") + str(p.get("year", ""))
+    venue_bits.append(when)
+    if p.get("publisher"):
+        venue_bits.append(p["publisher"])
+    pills = [("Journal article" if p.get("type") == "journal-article" else (p.get("type") or "Paper").replace("-", " ").title(), t["accent3"])]
+    if authors and is_me(authors[0]):
+        pills.append(("First author", t["accent2"]))
+    pills += [(tag, t["accent"]) for tag in p.get("tags", [])]
+    px, pill_svg = 28.0, []
+    for label, col in pills:
+        pw = len(label) * 6.9 + 22
+        pill_svg.append(f'<g transform="translate({px:.0f} 26)"><rect width="{pw:.0f}" height="24" rx="12" fill="{col}" fill-opacity=".12" stroke="{col}" stroke-opacity=".55"/>'
+                        f'<text x="{pw / 2:.0f}" y="16.5" text-anchor="middle" font-family="{SANS}" font-size="12" font-weight="600" fill="{col}">{x(label)}</text></g>')
+        px += pw + 8
+    cites = p.get("cites_shown", p.get("citations", 0))
+    by_year = {int(k): v for k, v in (p.get("cites_by_year") or {}).items()}
+    spark = ""
+    if by_year:
+        ys = list(range(min(by_year), max(by_year) + 1))
+        top = max(by_year.values()) or 1
+        sw = min(22, 150 / len(ys))
+        for i, y in enumerate(ys):
+            v = by_year.get(y, 0)
+            bh = v / top * 34
+            spark += (f'<rect x="{1010 + i * (sw + 6):.1f}" y="{168 - bh:.1f}" width="{sw:.1f}" height="{max(bh, 1.5):.1f}" rx="3" fill="{t["accent"]}" opacity=".8"/>'
+                      f'<text x="{1010 + i * (sw + 6) + sw / 2:.1f}" y="184" text-anchor="middle" font-family="{MONO}" font-size="9.5" fill="{t["muted"]}">{str(y)[2:]}</text>')
+    body = f'''
+<clipPath id="{uid}-shape"><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="16"/></clipPath>
+<rect x="1" y="1" width="5" height="{h - 2}" fill="url(#{uid}-ink)" clip-path="url(#{uid}-shape)"/>
+{"".join(pill_svg)}
+{"".join(f'<text x="28" y="{84 + i * 26}" font-family="{SANS}" font-size="19.5" font-weight="700" fill="{t["text"]}">{x(l)}</text>' for i, l in enumerate(lines))}
+<text x="28" y="{84 + len(lines) * 26 + 8}" font-family="{SANS}" font-size="14" fill="{t["text"]}" opacity=".9">{author_tspans(t, authors)}</text>
+<text x="28" y="{84 + len(lines) * 26 + 32}" font-family="{SANS}" font-size="13.5" font-style="italic" fill="{t["muted"]}">{x(" · ".join(b for b in venue_bits if b))}</text>
+<line x1="980" y1="28" x2="980" y2="{h - 28}" stroke="{t["border"]}"/>
+<text x="1010" y="78" font-family="{SANS}" font-size="44" font-weight="800" fill="{t["accent"] if cites else t["text"]}">{cites}</text>
+<text x="1010" y="102" font-family="{SANS}" font-size="12.5" fill="{t["muted"]}">citation{"s" if cites != 1 else ""} · {"Scholar" if p.get("cites_src") == "scholar" else "OpenAlex"}</text>
+{spark if spark else f'<text x="1010" y="160" font-family="{SANS}" font-size="12" fill="{t["muted"]}">new · {when}</text>'}'''
+    return frame(w, h, t, body, uid=uid)
+
+
+def bibtex(p: dict) -> str:
+    authors = p.get("authors", [])
+    first = (authors[0][1] if authors else "paper").lower()
+    word = re.sub(r"[^a-z]", "", (p.get("title", "x").split() or ["x"])[0].lower())
+    key = f"{first}{p.get('year', '')}{word}"
+    fields = [
+        ("title", "{" + p.get("title", "") + "}"),
+        ("author", " and ".join(f"{a[1]}, {a[0]}".strip(", ") for a in authors)),
+        ("journal", p.get("venue", "")),
+        ("volume", p.get("volume", "")),
+        ("number", p.get("issue", "")),
+        ("pages", str(p.get("number", ""))),
+        ("year", str(p.get("year", ""))),
+        ("publisher", p.get("publisher", "")),
+        ("doi", p.get("doi", "")),
+    ]
+    body = ",\n".join(f"  {k:<9} = {{{v}}}" for k, v in fields if v)
+    return f"@article{{{key},\n{body}\n}}"
+
+
+def papers_block(res: dict) -> str:
+    out = []
+    for i, p in enumerate(res["papers"], 1):
+        url = f"https://doi.org/{p['doi']}" if p.get("doi") else p.get("url", "#")
+        alt = escape(p.get("title", ""))
+        links = [f'<a href="{url}">DOI</a>']
+        for label, href in (p.get("links") or {}).items():
+            links.append(f'<a href="{href}">{escape(label.title())}</a>')
+        out.append(f'<p align="right"><a href="{url}"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/paper-{i}-dark.svg">'
+                   f'<img alt="{alt}" src="assets/paper-{i}-light.svg" width="100%"></picture></a><br>'
+                   f'<sub>{" · ".join(links)}</sub></p>')
+    bib = "\n\n".join(bibtex(p) for p in res["papers"] if p.get("doi"))
+    out.append(f"<details>\n<summary><b>Cite</b>: BibTeX for all papers</summary>\n\n```bibtex\n{bib}\n```\n\n</details>")
+    return "\n".join(out)
+
+
+def card_rhythm(t: dict, data: dict) -> str:
+    w, h = 1200, 230
+    wd = [0] * 7  # Sun..Sat
+    months: dict[tuple, int] = {}
+    for d in data["days"]:
+        dt = date.fromisoformat(d["date"])
+        wd[(dt.weekday() + 1) % 7] += d["count"]
+        months[(dt.year, dt.month)] = months.get((dt.year, dt.month), 0) + d["count"]
+    mkeys = sorted(months)[-12:]
+    names = "Sun Mon Tue Wed Thu Fri Sat".split()
+    best = names[wd.index(max(wd))] if any(wd) else "—"
+    top_w = max(wd) or 1
+    bars = []
+    for i, v in enumerate(wd):
+        bh = v / top_w * 90
+        bx = 40 + i * 74
+        bars.append(f'<rect class="rb" style="animation-delay:{i * .07:.2f}s" x="{bx}" y="{186 - bh:.1f}" width="44" height="{max(bh, 2):.1f}" rx="7" fill="{t["accent"] if names[i] == best else t["accent3"]}" opacity="{1 if names[i] == best else .55}"/>'
+                    f'<text x="{bx + 22}" y="{180 - bh:.1f}" text-anchor="middle" font-family="{MONO}" font-size="11" fill="{t["muted"]}" dy="-4">{v}</text>'
+                    f'<text x="{bx + 22}" y="206" text-anchor="middle" font-family="{SANS}" font-size="12" fill="{t["muted"]}">{names[i]}</text>')
+    top_m = max((months[k] for k in mkeys), default=1) or 1
+    mbars = []
+    for i, k in enumerate(mkeys):
+        v = months[k]
+        bh = v / top_m * 90
+        bx = 640 + i * 44
+        mbars.append(f'<rect class="rb" style="animation-delay:{.5 + i * .05:.2f}s" x="{bx}" y="{186 - bh:.1f}" width="28" height="{max(bh, 2):.1f}" rx="5" fill="url(#rh-m)"/>'
+                     f'<text x="{bx + 14}" y="206" text-anchor="middle" font-family="{SANS}" font-size="11" fill="{t["muted"]}">{MONTHS[k[1] - 1][0]}</text>')
+    body = f'''
+<style>
+  .rb {{ transform-box: fill-box; transform-origin: bottom; animation: grow .6s cubic-bezier(.2,.8,.2,1) both; }}
+  @keyframes grow {{ from {{ transform: scaleY(0); }} to {{ transform: scaleY(1); }} }}
+  @media (prefers-reduced-motion: reduce) {{ .rb {{ animation: none; }} }}
+</style>
+<defs><linearGradient id="rh-m" x1="0" y1="1" x2="0" y2="0">
+  <stop offset="0" stop-color="{t["accent"]}" stop-opacity=".55"/><stop offset="1" stop-color="{t["accent"]}"/>
+</linearGradient></defs>
+<text x="40" y="66" font-family="{SANS}" font-size="12" fill="{t["muted"]}">By weekday · busiest: <tspan fill="{t["accent"]}" font-weight="700">{best}</tspan></text>
+{"".join(bars)}
+<line x1="600" y1="62" x2="600" y2="{h - 22}" stroke="{t["border"]}"/>
+<text x="640" y="66" font-family="{SANS}" font-size="12" fill="{t["muted"]}">By month · last 12</text>
+{"".join(mbars)}'''
+    return frame(w, h, t, body, "Rhythm", "contributions · last 12 months", uid="rh")
+
+
+# --------------------------------------------------------------------------
 # README block
 # --------------------------------------------------------------------------
 def recent_block(data: dict, now: datetime) -> str:
@@ -548,12 +887,12 @@ def recent_block(data: dict, now: datetime) -> str:
     return "\n".join(out)
 
 
-def update_readme(block: str) -> None:
+def update_readme(marker: str, block: str) -> None:
     if not README.exists():
         return
     text = README.read_text(encoding="utf-8")
-    new = re.sub(r"(<!--RECENT:start-->).*?(<!--RECENT:end-->)",
-                 lambda m: f"{m.group(1)}\n{block}\n{m.group(2)}", text, flags=re.S)
+    pat = rf"(<!--{marker}:start-->).*?(<!--{marker}:end-->)"
+    new = re.sub(pat, lambda m: f"{m.group(1)}\n{block}\n{m.group(2)}", text, flags=re.S)
     if new != text:
         README.write_text(new, encoding="utf-8")
 
@@ -561,12 +900,18 @@ def update_readme(block: str) -> None:
 # --------------------------------------------------------------------------
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--fixture", help="render from a saved data JSON instead of the API")
-    ap.add_argument("--dump", help="also save fetched data to this path")
+    ap.add_argument("--fixture", help="render from saved data JSON; no network")
+    ap.add_argument("--dump", help="also save fetched GitHub data to this path")
     args = ap.parse_args()
 
+    cache = json.loads(RESEARCH_CACHE.read_text(encoding="utf-8")) if RESEARCH_CACHE.exists() else {}
     if args.fixture:
         data = json.loads(Path(args.fixture).read_text(encoding="utf-8"))
+        research = cache
+        extras = {e.get("doi", "").lower(): e for e in RESEARCH.get("papers", [])}
+        for paper in research.get("papers", []):  # same overlay fetch_research applies
+            paper.update({k: v for k, v in extras.get(paper.get("doi", "").lower(), {}).items()
+                          if k in ("short", "issue", "tags", "links")})
     else:
         token = os.environ.get("GITHUB_TOKEN")
         if not token:
@@ -575,25 +920,40 @@ def main() -> int:
         data = fetch(CONFIG["login"], token)
         if args.dump:
             Path(args.dump).write_text(json.dumps(data, indent=1), encoding="utf-8")
+        research = fetch_research(cache)
+        RESEARCH_CACHE.parent.mkdir(exist_ok=True)
+        RESEARCH_CACHE.write_text(json.dumps(research, indent=1, ensure_ascii=False) + "\n",
+                                  encoding="utf-8")
 
     now = datetime.now(timezone.utc)
     today = now.astimezone(IST).date()
+    nums = research_numbers(research)
+    own = [r for r in data["repos"] if not r["fork"]]
+    summary = [(str(len(own)), "repos"), (fmt(sum(r["stars"] for r in own)), "stars"),
+               (str(nums["papers"]), "papers"), (fmt(nums["citations"]), "citations")]
     by_name = {r["name"].lower(): r for r in data["repos"]}
     ASSETS.mkdir(exist_ok=True)
+    for old in ASSETS.glob("paper-*.svg"):
+        old.unlink()  # the paper count can shrink
     for mode, t in THEMES.items():
         cards = {
-            "header": card_header(t),
+            "header": card_header(t, summary),
             "stats": card_stats(t, data, now.astimezone(IST)),
             "languages": card_languages(t, data),
             "activity": card_activity(t, data, today),
+            "rhythm": card_rhythm(t, data),
+            "research": card_research(t, nums),
         }
         for i, feat in enumerate(CONFIG["featured"]):
             cards[f"project-{i + 1}"] = card_project(
                 t, feat, by_name.get(feat["repo"].lower()), now, uid=f"p{i}")
+        for i, paper in enumerate(research["papers"]):
+            cards[f"paper-{i + 1}"] = card_paper(t, paper, uid=f"pp{i}")
         for name, svg in cards.items():
             (ASSETS / f"{name}-{mode}.svg").write_text(svg, encoding="utf-8")
-    update_readme(recent_block(data, now))
-    print(f"rendered {len(cards) * 2} cards from {len(data['repos'])} repos")
+    update_readme("RECENT", recent_block(data, now))
+    update_readme("PAPERS", papers_block(research))
+    print(f"rendered {len(cards) * 2} cards · {len(data['repos'])} repos · {nums['papers']} papers")
     return 0
 
 

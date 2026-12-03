@@ -3,9 +3,9 @@
   "name": "Subham Kumar",
   "prompt": "~/subh700 $ whoami",
   "roles": [
+    "PhD Scholar · quantum & multi-view time series",
     "Full-Stack ML Engineer",
-    "Quant & trading systems for Indian markets",
-    "Time-series deep learning researcher"
+    "Quant & trading systems for Indian markets"
   ],
   "tagline": "Building AI systems with Python & JavaScript — from research models to live trading bots.",
   "featured": [

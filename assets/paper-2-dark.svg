@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="212" viewBox="0 0 1200 212" role="img" aria-label="Subham Kumar">
+<defs>
+  <linearGradient id="pp1-bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0b1120"/><stop offset="1" stop-color="#101a30"/>
+  </linearGradient>
+  <linearGradient id="pp1-edge" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#2dd4bf" stop-opacity=".55"/>
+    <stop offset=".5" stop-color="#1e2a44" stop-opacity="1"/>
+    <stop offset="1" stop-color="#a78bfa" stop-opacity=".55"/>
+  </linearGradient>
+  <linearGradient id="pp1-ink" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#a78bfa"/>
+  </linearGradient>
+</defs>
+<rect x="1" y="1" width="1198" height="210" rx="16" fill="url(#pp1-bg)" stroke="url(#pp1-edge)" stroke-width="1.5"/>
+
+
+<clipPath id="pp1-shape"><rect x="1" y="1" width="1198" height="210" rx="16"/></clipPath>
+<rect x="1" y="1" width="5" height="210" fill="url(#pp1-ink)" clip-path="url(#pp1-shape)"/>
+<g transform="translate(28 26)"><rect width="126" height="24" rx="12" fill="#a78bfa" fill-opacity=".12" stroke="#a78bfa" stroke-opacity=".55"/><text x="63" y="16.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#a78bfa">Journal article</text></g><g transform="translate(162 26)"><rect width="105" height="24" rx="12" fill="#f59e0b" fill-opacity=".12" stroke="#f59e0b" stroke-opacity=".55"/><text x="52" y="16.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#f59e0b">First author</text></g><g transform="translate(274 26)"><rect width="98" height="24" rx="12" fill="#2dd4bf" fill-opacity=".12" stroke="#2dd4bf" stroke-opacity=".55"/><text x="49" y="16.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#2dd4bf">Air quality</text></g><g transform="translate(380 26)"><rect width="153" height="24" rx="12" fill="#2dd4bf" fill-opacity=".12" stroke="#2dd4bf" stroke-opacity=".55"/><text x="77" y="16.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#2dd4bf">Multi-view learning</text></g><g transform="translate(541 26)"><rect width="112" height="24" rx="12" fill="#2dd4bf" fill-opacity=".12" stroke="#2dd4bf" stroke-opacity=".55"/><text x="56" y="16.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#2dd4bf">Deep learning</text></g>
+<text x="28" y="84" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19.5" font-weight="700" fill="#e6edf3">Multi-view Stacked CNN-BiLSTM (MvS CNN-BiLSTM) for urban PM2.5 concentration</text><text x="28" y="110" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19.5" font-weight="700" fill="#e6edf3">prediction of India’s polluted cities</text>
+<text x="28" y="144" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#e6edf3" opacity=".9"><tspan font-weight="700" fill="#2dd4bf">Subham Kumar</tspan>, Vipin Kumar</text>
+<text x="28" y="168" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-style="italic" fill="#8b9bb4">Journal of Cleaner Production · vol. 444 · 141259 · Mar 2024 · Elsevier</text>
+<line x1="980" y1="28" x2="980" y2="184" stroke="#1e2a44"/>
+<text x="1010" y="78" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="44" font-weight="800" fill="#2dd4bf">49</text>
+<text x="1010" y="102" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#8b9bb4">citations · Scholar</text>
+<rect x="1010.0" y="151.8" width="22.0" height="16.2" rx="3" fill="#2dd4bf" opacity=".8"/><text x="1021.0" y="184" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.5" fill="#8b9bb4">24</text><rect x="1038.0" y="137.2" width="22.0" height="30.8" rx="3" fill="#2dd4bf" opacity=".8"/><text x="1049.0" y="184" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.5" fill="#8b9bb4">25</text><rect x="1066.0" y="134.0" width="22.0" height="34.0" rx="3" fill="#2dd4bf" opacity=".8"/><text x="1077.0" y="184" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.5" fill="#8b9bb4">26</text>
+</svg>

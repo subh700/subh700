@@ -44,28 +44,29 @@
 <text x="60" y="84" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="16" fill="#8b9bb4">~/subh700 $ whoami</text>
 <text x="60" y="158" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="62" font-weight="800" letter-spacing="-1.5" fill="url(#hd-ink)">Subham Kumar</text>
 
-  <clipPath id="r0"><rect x="60" y="186" height="34" width="296">
-    <animate attributeName="width" values="0;0;296;296;0;0" keyTimes="0;0.0005;0.1072;0.2872;0.3205;1" dur="12.0s" repeatCount="indefinite"/></rect></clipPath>
-  <text clip-path="url(#r0)" x="60" y="212" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="22" fill="#f59e0b">Full-Stack ML Engineer</text>
+  <clipPath id="r0"><rect x="60" y="186" height="34" width="613">
+    <animate attributeName="width" values="0;0;613;613;0;0" keyTimes="0;0.0005;0.1072;0.2872;0.3205;1" dur="12.0s" repeatCount="indefinite"/></rect></clipPath>
+  <text clip-path="url(#r0)" x="60" y="212" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="22" fill="#f59e0b">PhD Scholar · quantum &amp; multi-view time series</text>
   <rect y="190" width="11" height="26" fill="#f59e0b" opacity="0">
-    <animate attributeName="x" values="60;60;356;356;60;60" keyTimes="0;0.0005;0.1072;0.2872;0.3205;1" dur="12.0s" repeatCount="indefinite"/>
+    <animate attributeName="x" values="60;60;673;673;60;60" keyTimes="0;0.0005;0.1072;0.2872;0.3205;1" dur="12.0s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0;1;1;1;1;0" keyTimes="0;0.0005;0.1072;0.2872;0.3205;0.3215" dur="12.0s" repeatCount="indefinite"/>
   </rect>
   <clipPath id="r1"><rect x="60" y="186" height="34" width="0">
-    <animate attributeName="width" values="0;0;560;560;0;0" keyTimes="0;0.3333;0.4400;0.6200;0.6533;1" dur="12.0s" repeatCount="indefinite"/></rect></clipPath>
-  <text clip-path="url(#r1)" x="60" y="212" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="22" fill="#f59e0b">Quant &amp; trading systems for Indian markets</text>
+    <animate attributeName="width" values="0;0;296;296;0;0" keyTimes="0;0.3333;0.4400;0.6200;0.6533;1" dur="12.0s" repeatCount="indefinite"/></rect></clipPath>
+  <text clip-path="url(#r1)" x="60" y="212" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="22" fill="#f59e0b">Full-Stack ML Engineer</text>
   <rect y="190" width="11" height="26" fill="#f59e0b" opacity="0">
-    <animate attributeName="x" values="60;60;620;620;60;60" keyTimes="0;0.3333;0.4400;0.6200;0.6533;1" dur="12.0s" repeatCount="indefinite"/>
+    <animate attributeName="x" values="60;60;356;356;60;60" keyTimes="0;0.3333;0.4400;0.6200;0.6533;1" dur="12.0s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0;1;1;1;1;0" keyTimes="0;0.3333;0.4400;0.6200;0.6533;0.6543" dur="12.0s" repeatCount="indefinite"/>
   </rect>
   <clipPath id="r2"><rect x="60" y="186" height="34" width="0">
-    <animate attributeName="width" values="0;0;481;481;0;0" keyTimes="0;0.6667;0.7733;0.9533;0.9867;1" dur="12.0s" repeatCount="indefinite"/></rect></clipPath>
-  <text clip-path="url(#r2)" x="60" y="212" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="22" fill="#f59e0b">Time-series deep learning researcher</text>
+    <animate attributeName="width" values="0;0;560;560;0;0" keyTimes="0;0.6667;0.7733;0.9533;0.9867;1" dur="12.0s" repeatCount="indefinite"/></rect></clipPath>
+  <text clip-path="url(#r2)" x="60" y="212" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="22" fill="#f59e0b">Quant &amp; trading systems for Indian markets</text>
   <rect y="190" width="11" height="26" fill="#f59e0b" opacity="0">
-    <animate attributeName="x" values="60;60;541;541;60;60" keyTimes="0;0.6667;0.7733;0.9533;0.9867;1" dur="12.0s" repeatCount="indefinite"/>
+    <animate attributeName="x" values="60;60;620;620;60;60" keyTimes="0;0.6667;0.7733;0.9533;0.9867;1" dur="12.0s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0;1;1;1;1;0" keyTimes="0;0.6667;0.7733;0.9533;0.9867;0.9877" dur="12.0s" repeatCount="indefinite"/>
   </rect>
 <text x="60" y="258" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16.5" fill="#8b9bb4">Building AI systems with Python &amp; JavaScript — from research models to live trading bots.</text>
+<g transform="translate(1166 222)"><text text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="13.5" fill="#8b9bb4"><tspan fill="#2dd4bf" font-weight="700">45</tspan> repos  ·  <tspan fill="#2dd4bf" font-weight="700">11</tspan> stars  ·  <tspan fill="#2dd4bf" font-weight="700">2</tspan> papers  ·  <tspan fill="#2dd4bf" font-weight="700">49</tspan> citations</text></g>
 <g transform="translate(1012 34)">
   <rect width="160" height="30" rx="15" fill="#0f172a" stroke="#1e2a44"/>
   <circle class="dot" cx="20" cy="15" r="5" fill="#2dd4bf"/>
