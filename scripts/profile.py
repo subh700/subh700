@@ -161,13 +161,18 @@ def fmt(n: int) -> str:
 
 
 def ago(iso: str, now: datetime) -> str:
-    then = datetime.fromisoformat(iso.replace("Z", "+00:00"))
-    s = (now - then).total_seconds()
-    for unit, size in (("y", 31_536_000), ("mo", 2_592_000), ("d", 86_400),
-                       ("h", 3_600), ("m", 60)):
-        if s >= size:
-            return f"{int(s // size)}{unit} ago"
-    return "just now"
+    """Day-level relative time: cards refresh twice a day, so minutes would go stale."""
+    then = datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(IST).date()
+    days = (now.astimezone(IST).date() - then).days
+    if days <= 0:
+        return "today"
+    if days == 1:
+        return "yesterday"
+    if days < 30:
+        return f"{days}d ago"
+    if days < 365:
+        return f"{days // 30}mo ago"
+    return f"{days // 365}y ago"
 
 
 def wrap(text: str, size: float, width: float, lines: int) -> list[str]:
@@ -532,16 +537,14 @@ def card_project(t: dict, feat: dict, repo: dict | None, now: datetime, uid: str
 def recent_block(data: dict, now: datetime) -> str:
     rows = [r for r in data["repos"] if not r["fork"] and not r["archived"]
             and r["name"].lower() != CONFIG["login"].lower()]
-    rows = rows[: CONFIG.get("recent_count", 6)]
-    out = ["<table>"]
-    for r in rows:
-        desc = escape(r["description"][:90] + ("…" if len(r["description"]) > 90 else "")) or "&nbsp;"
-        lang = escape(r["lang"] or "—")
-        out.append(
-            f'<tr><td><a href="{r["url"]}"><b>{escape(r["name"])}</b></a><br><sub>{desc}</sub></td>'
-            f'<td><sub>{lang}</sub></td><td align="right"><sub>{ago(r["pushed"], now)}</sub></td></tr>'
-        )
-    out.append("</table>")
+    out = []
+    for r in rows[: CONFIG.get("recent_count", 6)]:
+        meta = " · ".join(v for v in (r["lang"], f"pushed {ago(r['pushed'], now)}") if v)
+        line = f'- [**{escape(r["name"])}**]({r["url"]}) &nbsp;<sub>{escape(meta)}</sub>'
+        if r["description"]:
+            d = r["description"]
+            line += f'<br><sub>{escape(d[:110] + ("…" if len(d) > 110 else ""))}</sub>'
+        out.append(line)
     return "\n".join(out)
 
 
