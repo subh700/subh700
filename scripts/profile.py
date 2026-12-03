@@ -386,16 +386,26 @@ def card_stats(t: dict, data: dict, now: datetime) -> str:
 
 
 def card_languages(t: dict, data: dict) -> str:
+    """Rank languages by repos (primary language) or by bytes.
+
+    "repos" is the default: notebooks store cell outputs, so byte counts
+    make Jupyter swamp everything else.
+    """
     w, h = 600, 272
     skip = set(CONFIG.get("exclude_languages", []))
+    metric = CONFIG.get("language_metric", "repos")
     totals: dict[str, list] = {}
     own = [r for r in data["repos"] if not r["fork"]]
     for r in own:
-        for name, color, size in r["languages"]:
+        if metric == "bytes":
+            pairs = [(n, c, sz) for n, c, sz in r["languages"]]
+        else:
+            pairs = [(r["lang"], r["lang_color"], 1)] if r["lang"] else []
+        for name, color, size in pairs:
             if name in skip:
                 continue
             totals.setdefault(name, [readable(color, t["mode"]), 0])[1] += size
-    ranked = sorted(totals.items(), key=lambda kv: -kv[1][1])
+    ranked = sorted(totals.items(), key=lambda kv: (-kv[1][1], kv[0]))
     total = sum(v[1] for _, v in ranked) or 1
     top = ranked[:8]
     other = total - sum(v[1] for _, v in top)
@@ -414,13 +424,15 @@ def card_languages(t: dict, data: dict) -> str:
         legend.append(
             f'<circle cx="{lx + 6}" cy="{ly - 4}" r="5.5" fill="{color}"/>'
             f'<text x="{lx + 20}" y="{ly}" font-family="{SANS}" font-size="13.5" fill="{t["text"]}">{x(name)}</text>'
-            f'<text x="{lx + 252}" y="{ly}" text-anchor="end" font-family="{MONO}" font-size="12.5" fill="{t["muted"]}">{pct:.1f}%</text>'
+            f'<text x="{lx + 252}" y="{ly}" text-anchor="end" font-family="{MONO}" font-size="12.5" fill="{t["muted"]}">'
+            f'{(f"{size} repos · ") if metric != "bytes" else ""}{pct:.0f}%</text>'
         )
     body = f'''
 <clipPath id="lg-bar"><rect x="28" y="68" width="{bw}" height="14" rx="7"/></clipPath>
 <g clip-path="url(#lg-bar)">{"".join(bar)}</g>
 {"".join(legend)}'''
-    return frame(w, h, t, body, "Languages", f"by code size · {len(own)} repos", uid="lg")
+    sub = f"by code size · {len(own)} repos" if metric == "bytes" else f"main language · {len(own)} repos"
+    return frame(w, h, t, body, "Languages", sub, uid="lg")
 
 
 def card_activity(t: dict, data: dict, today: date) -> str:
@@ -518,7 +530,8 @@ def card_project(t: dict, feat: dict, repo: dict | None, now: datetime, uid: str
 # README block
 # --------------------------------------------------------------------------
 def recent_block(data: dict, now: datetime) -> str:
-    rows = [r for r in data["repos"] if not r["fork"] and not r["archived"]]
+    rows = [r for r in data["repos"] if not r["fork"] and not r["archived"]
+            and r["name"].lower() != CONFIG["login"].lower()]
     rows = rows[: CONFIG.get("recent_count", 6)]
     out = ["<table>"]
     for r in rows:
