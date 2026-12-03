@@ -70,12 +70,12 @@
 
 <!--RECENT:start-->
 <table>
-<tr><td><a href="https://github.com/subh700/subh700"><b>subh700</b></a><br><sub>🚀 Innovative &amp; Creative GitHub Profile showcasing AI/ML expertise, full-stack development,…</sub></td><td><sub>—</sub></td><td align="right"><sub>just now</sub></td></tr>
-<tr><td><a href="https://github.com/subh700/autoLogin"><b>autoLogin</b></a><br><sub>&nbsp;</sub></td><td><sub>Python</sub></td><td align="right"><sub>11m ago</sub></td></tr>
+<tr><td><a href="https://github.com/subh700/autoLogin"><b>autoLogin</b></a><br><sub>&nbsp;</sub></td><td><sub>Python</sub></td><td align="right"><sub>13m ago</sub></td></tr>
 <tr><td><a href="https://github.com/subh700/All-Dashboards"><b>All-Dashboards</b></a><br><sub>&nbsp;</sub></td><td><sub>—</sub></td><td align="right"><sub>8h ago</sub></td></tr>
 <tr><td><a href="https://github.com/subh700/All-in-one-mtech"><b>All-in-one-mtech</b></a><br><sub>&nbsp;</sub></td><td><sub>Python</sub></td><td align="right"><sub>14d ago</sub></td></tr>
 <tr><td><a href="https://github.com/subh700/subh700.github.io"><b>subh700.github.io</b></a><br><sub>&nbsp;</sub></td><td><sub>HTML</sub></td><td align="right"><sub>3mo ago</sub></td></tr>
 <tr><td><a href="https://github.com/subh700/Mvgr2-Review-Data"><b>Mvgr2-Review-Data</b></a><br><sub>&nbsp;</sub></td><td><sub>—</sub></td><td align="right"><sub>5mo ago</sub></td></tr>
+<tr><td><a href="https://github.com/subh700/Systemcleaning"><b>Systemcleaning</b></a><br><sub>&nbsp;</sub></td><td><sub>PowerShell</sub></td><td align="right"><sub>6mo ago</sub></td></tr>
 </table>
 <!--RECENT:end-->
 
