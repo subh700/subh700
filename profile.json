@@ -1,0 +1,50 @@
+{
+  "login": "subh700",
+  "name": "Subham Kumar",
+  "prompt": "~/subh700 $ whoami",
+  "roles": [
+    "Full-Stack ML Engineer",
+    "Quant & trading systems for Indian markets",
+    "Time-series deep learning researcher"
+  ],
+  "tagline": "Building AI systems with Python & JavaScript — from research models to live trading bots.",
+  "featured": [
+    {
+      "repo": "All-in-one-mtech",
+      "title": "Dhan Auto Trader",
+      "blurb": "Intraday auto-trading bot on DhanHQ v2: index options or stocks, 5 entry signals, trailing stop-loss and a daily loss limit.",
+      "tag": "Trading"
+    },
+    {
+      "repo": "Pollution-Data-17-indian-cites",
+      "title": "PM2.5 · 17 Indian cities",
+      "blurb": "Dataset behind the MvS CNN-BiLSTM paper (J. Cleaner Production, 2024): raw and preprocessed PM2.5 series.",
+      "tag": "Research"
+    },
+    {
+      "repo": "Time-Series-Data-Preparation-Foundations-and-Modern-Practice",
+      "title": "Time-Series Data Preparation",
+      "blurb": "A comprehensive guide to professional time-series preprocessing, with 100+ Python examples.",
+      "tag": "Guide"
+    },
+    {
+      "repo": "subh700.github.io",
+      "title": "Forecasting Models Guide",
+      "blurb": "Interactive site explaining forecasting models: AR, MA, ARIMA, SARIMAX, ETS, Prophet and LSTM.",
+      "tag": "Learning"
+    },
+    {
+      "repo": "Mgcu_PhD_Thesis_formet",
+      "title": "MGCU PhD Thesis Template",
+      "blurb": "LaTeX template for PhD theses at Mahatma Gandhi Central University.",
+      "tag": "LaTeX"
+    },
+    {
+      "repo": "autoLogin",
+      "title": "NIT Sikkim Portal Auto-Login",
+      "blurb": "One-click captive-portal login, packaged for Windows, Android and Linux.",
+      "tag": "Tool"
+    }
+  ],
+  "recent_count": 6
+}

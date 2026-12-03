@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Subham Kumar">
+<defs>
+  <linearGradient id="hd-bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f3f7f9"/>
+  </linearGradient>
+  <linearGradient id="hd-edge" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#0f766e" stop-opacity=".55"/>
+    <stop offset=".5" stop-color="#d0d7de" stop-opacity="1"/>
+    <stop offset="1" stop-color="#6d28d9" stop-opacity=".55"/>
+  </linearGradient>
+  <linearGradient id="hd-ink" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#6d28d9"/>
+  </linearGradient>
+</defs>
+<rect x="1" y="1" width="1198" height="298" rx="16" fill="url(#hd-bg)" stroke="url(#hd-edge)" stroke-width="1.5"/>
+
+
+<style>
+  .cd { opacity: .38; animation: rise .5s ease-out both, breathe 6s ease-in-out 2.5s infinite; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: .38; transform: none; } }
+  @keyframes breathe { 0%,100% { opacity: .38; } 50% { opacity: .22; } }
+  .trace { stroke-dasharray: 542; stroke-dashoffset: 0; animation: draw 2.6s ease-out .3s both; }
+  @keyframes draw { from { stroke-dashoffset: 542; } to { stroke-dashoffset: 0; } }
+  .dot { animation: pulse 2s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+  @media (prefers-reduced-motion: reduce) { .cd, .trace, .dot { animation: none; opacity: .38; stroke-dashoffset: 0; } }
+</style>
+<defs>
+  <radialGradient id="glow" cx=".18" cy=".1" r=".7">
+    <stop offset="0" stop-color="#0f766e" stop-opacity=".16"/><stop offset="1" stop-color="#0f766e" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="fade" x1="0" x2="1">
+    <stop offset=".52" stop-color="#ffffff" stop-opacity="1"/><stop offset=".66" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <clipPath id="clip"><rect x="1" y="1" width="1198" height="298" rx="16"/></clipPath>
+</defs>
+<g clip-path="url(#clip)">
+  <g stroke="#eaeef2" stroke-width="1"><line x1="0" y1="0" x2="0" y2="300"/><line x1="40" y1="0" x2="40" y2="300"/><line x1="80" y1="0" x2="80" y2="300"/><line x1="120" y1="0" x2="120" y2="300"/><line x1="160" y1="0" x2="160" y2="300"/><line x1="200" y1="0" x2="200" y2="300"/><line x1="240" y1="0" x2="240" y2="300"/><line x1="280" y1="0" x2="280" y2="300"/><line x1="320" y1="0" x2="320" y2="300"/><line x1="360" y1="0" x2="360" y2="300"/><line x1="400" y1="0" x2="400" y2="300"/><line x1="440" y1="0" x2="440" y2="300"/><line x1="480" y1="0" x2="480" y2="300"/><line x1="520" y1="0" x2="520" y2="300"/><line x1="560" y1="0" x2="560" y2="300"/><line x1="600" y1="0" x2="600" y2="300"/><line x1="640" y1="0" x2="640" y2="300"/><line x1="680" y1="0" x2="680" y2="300"/><line x1="720" y1="0" x2="720" y2="300"/><line x1="760" y1="0" x2="760" y2="300"/><line x1="800" y1="0" x2="800" y2="300"/><line x1="840" y1="0" x2="840" y2="300"/><line x1="880" y1="0" x2="880" y2="300"/><line x1="920" y1="0" x2="920" y2="300"/><line x1="960" y1="0" x2="960" y2="300"/><line x1="1000" y1="0" x2="1000" y2="300"/><line x1="1040" y1="0" x2="1040" y2="300"/><line x1="1080" y1="0" x2="1080" y2="300"/><line x1="1120" y1="0" x2="1120" y2="300"/><line x1="1160" y1="0" x2="1160" y2="300"/><line x1="0" y1="0" x2="1200" y2="0"/><line x1="0" y1="40" x2="1200" y2="40"/><line x1="0" y1="80" x2="1200" y2="80"/><line x1="0" y1="120" x2="1200" y2="120"/><line x1="0" y1="160" x2="1200" y2="160"/><line x1="0" y1="200" x2="1200" y2="200"/><line x1="0" y1="240" x2="1200" y2="240"/><line x1="0" y1="280" x2="1200" y2="280"/></g>
+  <rect width="1200" height="300" fill="url(#glow)"/>
+  <g class="cd" style="animation-delay:0.00s"><line x1="704" y1="159.6" x2="704" y2="172.1" stroke="#0f766e" stroke-width="1.2"/><rect x="700" y="163.1" width="8" height="5.4" rx="1.5" fill="#0f766e"/></g><g class="cd" style="animation-delay:0.06s"><line x1="719" y1="158.9" x2="719" y2="186.0" stroke="#e11d48" stroke-width="1.2"/><rect x="715" y="163.1" width="8" height="19.3" rx="1.5" fill="#e11d48"/></g><g class="cd" style="animation-delay:0.12s"><line x1="734" y1="158.1" x2="734" y2="185.5" stroke="#0f766e" stroke-width="1.2"/><rect x="730" y="158.5" width="8" height="23.8" rx="1.5" fill="#0f766e"/></g><g class="cd" style="animation-delay:0.18s"><line x1="749" y1="153.1" x2="749" y2="164.2" stroke="#0f766e" stroke-width="1.2"/><rect x="745" y="153.4" width="8" height="5.2" rx="1.5" fill="#0f766e"/></g><g class="cd" style="animation-delay:0.24s"><line x1="764" y1="142.7" x2="764" y2="159.6" stroke="#0f766e" stroke-width="1.2"/><rect x="760" y="147.2" width="8" height="6.2" rx="1.5" fill="#0f766e"/></g><g class="cd" style="animation-delay:0.30s"><line x1="779" y1="144.7" x2="779" y2="161.6" stroke="#e11d48" stroke-width="1.2"/><rect x="775" y="147.2" width="8" height="9.4" rx="1.5" fill="#e11d48"/></g><g class="cd" style="animation-delay:0.36s"><line x1="794" y1="155.0" x2="794" y2="161.2" stroke="#e11d48" stroke-width="1.2"/><rect x="790" y="156.6" width="8" height="2.4" rx="1.5" fill="#e11d48"/></g><g class="cd" style="animation-delay:0.42s"><line x1="809" y1="146.9" x2="809" y2="162.9" stroke="#0f766e" stroke-width="1.2"/><rect x="805" y="158.1" width="8" height="1.5" rx="1.5" fill="#0f766e"/></g><g class="cd" style="animation-delay:0.48s"><line x1="824" y1="140.0" x2="824" y2="164.5" stroke="#0f766e" stroke-width="1.2"/><rect x="820" y="145.5" width="8" height="12.6" rx="1.5" fill="#0f766e"/></g><g class="cd" style="animation-delay:0.54s"><line x1="839" y1="129.0" x2="839" y2="152.3" stroke="#0f766e" stroke-width="1.2"/><rect x="835" y="138.5" width="8" height="7.1" rx="1.5" fill="#0f766e"/></g><g class="cd" style="animation-delay:0.60s"><line x1="854" y1="114.1" x2="854" y2="142.8" stroke="#0f766e" stroke-width="1.2"/><rect x="850" y="125.1" width="8" height="13.4" rx="1.5" fill="#0f766e"/></g><g class="cd" style="animation-delay:0.66s"><line x1="869" y1="122.3" x2="869" y2="137.3" stroke="#e11d48" stroke-width="1.2"/><rect x="865" y="125.1" width="8" height="6.4" rx="1.5" fill="#e11d48"/></g><g class="cd" style="animation-delay:0.72s"><line x1="884" y1="120.1" x2="884" y2="138.9" stroke="#e11d48" stroke-width="1.2"/><rect x="880" y="131.5" width="8" height="5.2" rx="1.5" fill="#e11d48"/></g><g class="cd" style="animation-delay:0.78s"><line x1="899" y1="117.2" x2="899" y2="140.6" stroke="#0f766e" stroke-width="1.2"/><rect x="895" y="125.1" width="8" height="11.6" rx="1.5" fill="#0f766e"/></g><g class="cd" style="animation-delay:0.84s"><line x1="914" y1="119.1" x2="914" y2="135.4" stroke="#e11d48" stroke-width="1.2"/><rect x="910" y="125.1" width="8" height="6.0" rx="1.5" fill="#e11d48"/></g><g class="cd" style="animation-delay:0.90s"><line x1="929" y1="113.9" x2="929" y2="134.3" stroke="#0f766e" stroke-width="1.2"/><rect x="925" y="116.2" width="8" height="14.9" rx="1.5" fill="#0f766e"/></g><g class="cd" style="animation-delay:0.96s"><line x1="944" y1="84.1" x2="944" y2="119.3" stroke="#0f766e" stroke-width="1.2"/><rect x="940" y="97.1" width="8" height="19.2" rx="1.5" fill="#0f766e"/></g><g class="cd" style="animation-delay:1.02s"><line x1="959" y1="94.9" x2="959" y2="106.8" stroke="#e11d48" stroke-width="1.2"/><rect x="955" y="97.1" width="8" height="9.7" rx="1.5" fill="#e11d48"/></g><g class="cd" style="animation-delay:1.08s"><line x1="974" y1="83.1" x2="974" y2="107.8" stroke="#0f766e" stroke-width="1.2"/><rect x="970" y="95.3" width="8" height="11.5" rx="1.5" fill="#0f766e"/></g><g class="cd" style="animation-delay:1.14s"><line x1="989" y1="69.4" x2="989" y2="99.4" stroke="#0f766e" stroke-width="1.2"/><rect x="985" y="75.9" width="8" height="19.4" rx="1.5" fill="#0f766e"/></g><g class="cd" style="animation-delay:1.20s"><line x1="1004" y1="56.0" x2="1004" y2="81.7" stroke="#0f766e" stroke-width="1.2"/><rect x="1000" y="57.5" width="8" height="18.4" rx="1.5" fill="#0f766e"/></g><g class="cd" style="animation-delay:1.26s"><line x1="1019" y1="57.2" x2="1019" y2="75.8" stroke="#e11d48" stroke-width="1.2"/><rect x="1015" y="57.5" width="8" height="13.8" rx="1.5" fill="#e11d48"/></g><g class="cd" style="animation-delay:1.32s"><line x1="1034" y1="68.4" x2="1034" y2="85.3" stroke="#e11d48" stroke-width="1.2"/><rect x="1030" y="71.3" width="8" height="4.0" rx="1.5" fill="#e11d48"/></g><g class="cd" style="animation-delay:1.38s"><line x1="1049" y1="74.2" x2="1049" y2="83.2" stroke="#e11d48" stroke-width="1.2"/><rect x="1045" y="75.3" width="8" height="6.6" rx="1.5" fill="#e11d48"/></g><g class="cd" style="animation-delay:1.44s"><line x1="1064" y1="69.6" x2="1064" y2="87.9" stroke="#0f766e" stroke-width="1.2"/><rect x="1060" y="75.6" width="8" height="6.3" rx="1.5" fill="#0f766e"/></g><g class="cd" style="animation-delay:1.50s"><line x1="1079" y1="61.9" x2="1079" y2="92.9" stroke="#e11d48" stroke-width="1.2"/><rect x="1075" y="75.6" width="8" height="10.9" rx="1.5" fill="#e11d48"/></g><g class="cd" style="animation-delay:1.56s"><line x1="1094" y1="83.9" x2="1094" y2="93.9" stroke="#e11d48" stroke-width="1.2"/><rect x="1090" y="86.5" width="8" height="3.4" rx="1.5" fill="#e11d48"/></g><g class="cd" style="animation-delay:1.62s"><line x1="1109" y1="78.6" x2="1109" y2="90.9" stroke="#0f766e" stroke-width="1.2"/><rect x="1105" y="79.1" width="8" height="10.8" rx="1.5" fill="#0f766e"/></g><g class="cd" style="animation-delay:1.68s"><line x1="1124" y1="73.8" x2="1124" y2="93.0" stroke="#e11d48" stroke-width="1.2"/><rect x="1120" y="79.1" width="8" height="12.9" rx="1.5" fill="#e11d48"/></g><g class="cd" style="animation-delay:1.74s"><line x1="1139" y1="88.8" x2="1139" y2="97.1" stroke="#e11d48" stroke-width="1.2"/><rect x="1135" y="92.0" width="8" height="1.5" rx="1.5" fill="#e11d48"/></g>
+  <polyline class="trace" points="704,163.1 719,182.4 734,158.5 749,153.4 764,147.2 779,156.6 794,159.0 809,158.1 824,145.5 839,138.5 854,125.1 869,131.5 884,136.7 899,125.1 914,131.1 929,116.2 944,97.1 959,106.8 974,95.3 989,75.9 1004,57.5 1019,71.3 1034,75.3 1049,81.9 1064,75.6 1079,86.5 1094,89.9 1109,79.1 1124,92.0 1139,92.3" fill="none" stroke="#b45309" stroke-width="1.6" stroke-opacity=".7"/>
+  <rect width="1200" height="300" fill="url(#fade)"/>
+</g>
+<text x="60" y="84" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="16" fill="#57606a">~/subh700 $ whoami</text>
+<text x="60" y="158" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="62" font-weight="800" letter-spacing="-1.5" fill="url(#hd-ink)">Subham Kumar</text>
+
+  <clipPath id="r0"><rect x="60" y="186" height="34" width="296">
+    <animate attributeName="width" values="0;0;296;296;0;0" keyTimes="0;0.0005;0.1072;0.2872;0.3205;1" dur="12.0s" repeatCount="indefinite"/></rect></clipPath>
+  <text clip-path="url(#r0)" x="60" y="212" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="22" fill="#b45309">Full-Stack ML Engineer</text>
+  <rect y="190" width="11" height="26" fill="#b45309" opacity="0">
+    <animate attributeName="x" values="60;60;356;356;60;60" keyTimes="0;0.0005;0.1072;0.2872;0.3205;1" dur="12.0s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;1;1;0" keyTimes="0;0.0005;0.1072;0.2872;0.3205;0.3215" dur="12.0s" repeatCount="indefinite"/>
+  </rect>
+  <clipPath id="r1"><rect x="60" y="186" height="34" width="0">
+    <animate attributeName="width" values="0;0;560;560;0;0" keyTimes="0;0.3333;0.4400;0.6200;0.6533;1" dur="12.0s" repeatCount="indefinite"/></rect></clipPath>
+  <text clip-path="url(#r1)" x="60" y="212" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="22" fill="#b45309">Quant &amp; trading systems for Indian markets</text>
+  <rect y="190" width="11" height="26" fill="#b45309" opacity="0">
+    <animate attributeName="x" values="60;60;620;620;60;60" keyTimes="0;0.3333;0.4400;0.6200;0.6533;1" dur="12.0s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;1;1;0" keyTimes="0;0.3333;0.4400;0.6200;0.6533;0.6543" dur="12.0s" repeatCount="indefinite"/>
+  </rect>
+  <clipPath id="r2"><rect x="60" y="186" height="34" width="0">
+    <animate attributeName="width" values="0;0;481;481;0;0" keyTimes="0;0.6667;0.7733;0.9533;0.9867;1" dur="12.0s" repeatCount="indefinite"/></rect></clipPath>
+  <text clip-path="url(#r2)" x="60" y="212" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="22" fill="#b45309">Time-series deep learning researcher</text>
+  <rect y="190" width="11" height="26" fill="#b45309" opacity="0">
+    <animate attributeName="x" values="60;60;541;541;60;60" keyTimes="0;0.6667;0.7733;0.9533;0.9867;1" dur="12.0s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;1;1;0" keyTimes="0;0.6667;0.7733;0.9533;0.9867;0.9877" dur="12.0s" repeatCount="indefinite"/>
+  </rect>
+<text x="60" y="258" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16.5" fill="#57606a">Building AI systems with Python &amp; JavaScript — from research models to live trading bots.</text>
+<g transform="translate(1012 34)">
+  <rect width="160" height="30" rx="15" fill="#f6f8fa" stroke="#d0d7de"/>
+  <circle class="dot" cx="20" cy="15" r="5" fill="#0f766e"/>
+  <text x="34" y="20" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="12.5" fill="#1f2328">IN · UTC+05:30</text>
+</g>
+</svg>
