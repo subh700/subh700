@@ -69,14 +69,12 @@
 ### ⟡ Latest pushes
 
 <!--RECENT:start-->
-<table>
-<tr><td><a href="https://github.com/subh700/autoLogin"><b>autoLogin</b></a><br><sub>&nbsp;</sub></td><td><sub>Python</sub></td><td align="right"><sub>13m ago</sub></td></tr>
-<tr><td><a href="https://github.com/subh700/All-Dashboards"><b>All-Dashboards</b></a><br><sub>&nbsp;</sub></td><td><sub>—</sub></td><td align="right"><sub>8h ago</sub></td></tr>
-<tr><td><a href="https://github.com/subh700/All-in-one-mtech"><b>All-in-one-mtech</b></a><br><sub>&nbsp;</sub></td><td><sub>Python</sub></td><td align="right"><sub>14d ago</sub></td></tr>
-<tr><td><a href="https://github.com/subh700/subh700.github.io"><b>subh700.github.io</b></a><br><sub>&nbsp;</sub></td><td><sub>HTML</sub></td><td align="right"><sub>3mo ago</sub></td></tr>
-<tr><td><a href="https://github.com/subh700/Mvgr2-Review-Data"><b>Mvgr2-Review-Data</b></a><br><sub>&nbsp;</sub></td><td><sub>—</sub></td><td align="right"><sub>5mo ago</sub></td></tr>
-<tr><td><a href="https://github.com/subh700/Systemcleaning"><b>Systemcleaning</b></a><br><sub>&nbsp;</sub></td><td><sub>PowerShell</sub></td><td align="right"><sub>6mo ago</sub></td></tr>
-</table>
+- [**autoLogin**](https://github.com/subh700/autoLogin) &nbsp;<sub>Python · pushed today</sub>
+- [**All-Dashboards**](https://github.com/subh700/All-Dashboards) &nbsp;<sub>pushed yesterday</sub>
+- [**All-in-one-mtech**](https://github.com/subh700/All-in-one-mtech) &nbsp;<sub>Python · pushed 15d ago</sub>
+- [**subh700.github.io**](https://github.com/subh700/subh700.github.io) &nbsp;<sub>HTML · pushed 3mo ago</sub>
+- [**Mvgr2-Review-Data**](https://github.com/subh700/Mvgr2-Review-Data) &nbsp;<sub>pushed 5mo ago</sub>
+- [**Systemcleaning**](https://github.com/subh700/Systemcleaning) &nbsp;<sub>PowerShell · pushed 6mo ago</sub>
 <!--RECENT:end-->
 
 <p align="right"><sub>Cards are redrawn from live GitHub data twice a day by <a href=".github/workflows/profile.yml">GitHub Actions</a>, with no third-party stats services.</sub> <img src="https://komarev.com/ghpvc/?username=subh700&style=flat-square&color=0f766e&label=views" alt="Profile views" align="absmiddle"></p>
