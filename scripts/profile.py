@@ -425,7 +425,7 @@ def card_languages(t: dict, data: dict) -> str:
             f'<circle cx="{lx + 6}" cy="{ly - 4}" r="5.5" fill="{color}"/>'
             f'<text x="{lx + 20}" y="{ly}" font-family="{SANS}" font-size="13.5" fill="{t["text"]}">{x(name)}</text>'
             f'<text x="{lx + 252}" y="{ly}" text-anchor="end" font-family="{MONO}" font-size="12.5" fill="{t["muted"]}">'
-            f'{(f"{size} repos · ") if metric != "bytes" else ""}{pct:.0f}%</text>'
+            f'{(f"{size} repo{"s" if size != 1 else ""} · ") if metric != "bytes" else ""}{pct:.0f}%</text>'
         )
     body = f'''
 <clipPath id="lg-bar"><rect x="28" y="68" width="{bw}" height="14" rx="7"/></clipPath>
