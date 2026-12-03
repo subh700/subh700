@@ -815,12 +815,12 @@ def papers_block(res: dict) -> str:
     for i, p in enumerate(res["papers"], 1):
         url = f"https://doi.org/{p['doi']}" if p.get("doi") else p.get("url", "#")
         alt = escape(p.get("title", ""))
-        out.append(f'<a href="{url}"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/paper-{i}-dark.svg">'
-                   f'<img alt="{alt}" src="assets/paper-{i}-light.svg" width="100%"></picture></a>')
         links = [f'<a href="{url}">DOI</a>']
         for label, href in (p.get("links") or {}).items():
             links.append(f'<a href="{href}">{escape(label.title())}</a>')
-        out.append(f'<p align="right"><sub>{" · ".join(links)}</sub></p>')
+        out.append(f'<p align="right"><a href="{url}"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/paper-{i}-dark.svg">'
+                   f'<img alt="{alt}" src="assets/paper-{i}-light.svg" width="100%"></picture></a><br>'
+                   f'<sub>{" · ".join(links)}</sub></p>')
     bib = "\n\n".join(bibtex(p) for p in res["papers"] if p.get("doi"))
     out.append(f"<details>\n<summary><b>Cite</b>: BibTeX for all papers</summary>\n\n```bibtex\n{bib}\n```\n\n</details>")
     return "\n".join(out)
