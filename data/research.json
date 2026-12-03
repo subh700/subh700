@@ -1,0 +1,33 @@
+{
+  "updated": "2026-12-03",
+  "papers": [
+    {
+      "doi": "10.1007/s10489-026-07359-y",
+      "title": "Multi-view gradient residual reductive (MvGR2) model for univariate time series predictions",
+      "authors": [["Vipin", "Kumar"], ["Ritika", "Singh"], ["Subham", "Kumar"]],
+      "venue": "Applied Intelligence",
+      "publisher": "Springer",
+      "volume": "56",
+      "number": "366",
+      "year": 2026,
+      "month": 7,
+      "type": "journal-article",
+      "citations": 0,
+      "cites_by_year": {}
+    },
+    {
+      "doi": "10.1016/j.jclepro.2024.141259",
+      "title": "Multi-view Stacked CNN-BiLSTM (MvS CNN-BiLSTM) for urban PM2.5 concentration prediction of India’s polluted cities",
+      "authors": [["Subham", "Kumar"], ["Vipin", "Kumar"]],
+      "venue": "Journal of Cleaner Production",
+      "publisher": "Elsevier",
+      "volume": "444",
+      "number": "141259",
+      "year": 2024,
+      "month": 3,
+      "type": "journal-article",
+      "citations": 50,
+      "cites_by_year": {"2024": 10, "2025": 19, "2026": 21}
+    }
+  ]
+}

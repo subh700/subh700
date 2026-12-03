@@ -1,0 +1,33 @@
+{
+  "orcid": "0009-0003-8852-6436",
+  "scholar": "https://scholar.google.com/citations?user=fqi2QaQAAAAJ",
+  "me": ["Subham Kumar"],
+  "title": "PhD Scholar",
+  "interests": ["Quantum Time Series", "Time Series", "Machine Learning", "Deep Learning", "Multi-view Learning"],
+  "scholar_snapshot": {
+    "date": "2026-12-03",
+    "citations": 49,
+    "h_index": 1,
+    "i10_index": 1,
+    "per_year": {"2024": 9, "2025": 24, "2026": 16},
+    "papers": {
+      "10.1016/j.jclepro.2024.141259": 49,
+      "10.1007/s10489-026-07359-y": 0
+    }
+  },
+  "papers": [
+    {
+      "doi": "10.1007/s10489-026-07359-y",
+      "short": "MvGR2",
+      "issue": "11",
+      "tags": ["Time series", "Multi-view learning"]
+    },
+    {
+      "doi": "10.1016/j.jclepro.2024.141259",
+      "short": "MvS CNN-BiLSTM",
+      "tags": ["Air quality", "Multi-view learning", "Deep learning"],
+      "links": {"dataset": "https://github.com/subh700/Pollution-Data-17-indian-cites"}
+    }
+  ],
+  "exclude": []
+}

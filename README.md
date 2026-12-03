@@ -7,7 +7,7 @@
   <a href="https://techgrafico.in"><img src="https://img.shields.io/badge/techgrafico.in-0f766e?style=flat-square&logo=googlechrome&logoColor=white" alt="Website"></a>
   <a href="https://www.linkedin.com/in/subham-kumar-046742138"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
   <a href="https://orcid.org/0009-0003-8852-6436"><img src="https://img.shields.io/badge/ORCID-A6CE39?style=flat-square&logo=orcid&logoColor=white" alt="ORCID"></a>
-  <a href="https://doi.org/10.1016/j.jclepro.2024.141259"><img src="https://img.shields.io/badge/Paper-J.%20Cleaner%20Production%202024-f59e0b?style=flat-square&logo=elsevier&logoColor=white" alt="Paper"></a>
+  <a href="https://scholar.google.com/citations?user=fqi2QaQAAAAJ"><img src="https://img.shields.io/badge/Google%20Scholar-4285F4?style=flat-square&logo=googlescholar&logoColor=white" alt="Google Scholar"></a>
   <a href="https://dev.to/subham_kumar_71eea75db86e"><img src="https://img.shields.io/badge/dev.to-0A0A0A?style=flat-square&logo=devdotto&logoColor=white" alt="dev.to"></a>
   <a href="https://twitter.com/subh7001"><img src="https://img.shields.io/badge/@subh7001-000000?style=flat-square&logo=x&logoColor=white" alt="X"></a>
 </p>
@@ -16,7 +16,7 @@
 
 - **Trading systems for Indian markets:** automated intraday strategies, risk controls and dashboards on DhanHQ and NSE data.
 - **Time-series deep learning:** forecasting, missing-data imputation and multi-view models (CNN, LSTM, GRU, BiLSTM).
-- **Research:** multi-view learning and information fusion for real-world sensor and market data.
+- **PhD research:** quantum and multi-view time-series models for forecasting real-world sensor and market data.
 
 ### ⟡ Featured work
 
@@ -37,8 +37,18 @@
 
 ### ⟡ Research
 
-> **Multi-view Stacked CNN-BiLSTM (MvS CNN-BiLSTM) for urban PM2.5 concentration prediction of India's polluted cities**<br>
-> *Journal of Cleaner Production*, 2024 · [doi:10.1016/j.jclepro.2024.141259](https://doi.org/10.1016/j.jclepro.2024.141259) · [dataset](https://github.com/subh700/Pollution-Data-17-indian-cites) · [ORCID](https://orcid.org/0009-0003-8852-6436)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/research-dark.svg">
+  <img alt="Research impact: papers, citations, h-index and citations per year" src="assets/research-light.svg" width="100%">
+</picture>
+
+<!--PAPERS:start-->
+<!--PAPERS:end-->
+
+<p align="center">
+  <a href="https://scholar.google.com/citations?user=fqi2QaQAAAAJ"><img src="https://img.shields.io/badge/Google%20Scholar-profile-4285F4?style=for-the-badge&logo=googlescholar&logoColor=white" alt="Google Scholar profile"></a>
+  <a href="https://orcid.org/0009-0003-8852-6436"><img src="https://img.shields.io/badge/ORCID-0009--0003--8852--6436-A6CE39?style=for-the-badge&logo=orcid&logoColor=white" alt="ORCID"></a>
+</p>
 
 ### ⟡ Stack
 
@@ -59,6 +69,11 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
   <img alt="Contribution heatmap and streaks" src="assets/activity-light.svg" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/rhythm-dark.svg">
+  <img alt="Contribution rhythm by weekday and month" src="assets/rhythm-light.svg" width="100%">
 </picture>
 
 <picture>
