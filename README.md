@@ -115,12 +115,12 @@
 ### ⟡ Latest pushes
 
 <!--RECENT:start-->
-- [**subh700.github.io**](https://github.com/subh700/subh700.github.io) &nbsp;<sub>HTML · pushed 18d ago</sub>
-- [**autoLogin**](https://github.com/subh700/autoLogin) &nbsp;<sub>Python · pushed 18d ago</sub>
-- [**All-Dashboards**](https://github.com/subh700/All-Dashboards) &nbsp;<sub>pushed 19d ago</sub>
+- [**subh700.github.io**](https://github.com/subh700/subh700.github.io) &nbsp;<sub>HTML · pushed 19d ago</sub>
+- [**autoLogin**](https://github.com/subh700/autoLogin) &nbsp;<sub>Python · pushed 19d ago</sub>
+- [**All-Dashboards**](https://github.com/subh700/All-Dashboards) &nbsp;<sub>pushed 20d ago</sub>
 - [**All-in-one-mtech**](https://github.com/subh700/All-in-one-mtech) &nbsp;<sub>Python · pushed 1mo ago</sub>
 - [**Mvgr2-Review-Data**](https://github.com/subh700/Mvgr2-Review-Data) &nbsp;<sub>pushed 6mo ago</sub>
-- [**Systemcleaning**](https://github.com/subh700/Systemcleaning) &nbsp;<sub>PowerShell · pushed 6mo ago</sub>
+- [**Systemcleaning**](https://github.com/subh700/Systemcleaning) &nbsp;<sub>PowerShell · pushed 7mo ago</sub>
 <!--RECENT:end-->
 
 <p align="right"><sub>Cards are redrawn from live GitHub data twice a day by <a href=".github/workflows/profile.yml">GitHub Actions</a>, with no third-party stats services.</sub> <img src="https://komarev.com/ghpvc/?username=subh700&style=flat-square&color=0f766e&label=views" alt="Profile views" align="absmiddle"></p>
