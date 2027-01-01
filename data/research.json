@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "papers": [
   {
    "doi": "10.1007/s10489-026-07359-y",
@@ -54,8 +54,9 @@
    "year": 2024,
    "month": 3,
    "type": "journal-article",
-   "citations": 51,
+   "citations": 52,
    "cites_by_year": {
+    "2027": 1,
     "2026": 22,
     "2025": 19,
     "2024": 10
